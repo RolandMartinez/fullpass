@@ -13,5 +13,68 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+    <dependencies>
 
+            <!-- Appium Java Client (Compatible con Selenium 4.34.0) -->
+            <dependency>
+                <groupId>io.appium</groupId>
+                <artifactId>java-client</artifactId>
+                <version>8.6.0</version>
+            </dependency>
+
+            <!-- Selenium WebDriver (Versión compatible) -->
+            <dependency>
+                <groupId>org.seleniumhq.selenium</groupId>
+                <artifactId>selenium-java</artifactId>
+                <version>4.10.0</version>
+                <!-- ¡Importante! Elimina el scope test para que sea visible en todas partes. -->
+            </dependency>
+
+            <!-- TestNG (Versión limpia y única) -->
+            <dependency>
+                <groupId>org.testng</groupId>
+                <artifactId>testng</artifactId>
+                <version>7.8.0</version> <!-- Versión reciente y estable -->
+                <scope>test</scope>
+            </dependency>
+
+            <!-- Cucumber Java -->
+            <dependency>
+                <groupId>io.cucumber</groupId>
+                <artifactId>cucumber-java</artifactId>
+                <version>7.15.0</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- Si usas Cucumber con JUnit, mantén este -->
+            <dependency>
+                <groupId>io.cucumber</groupId>
+                <artifactId>cucumber-junit</artifactId>
+                <version>7.15.0</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- JUnit 5 API (si lo usas junto a Cucumber/TestNG) -->
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter-api</artifactId>
+                <version>5.11.0</version>
+                <scope>test</scope>
+            </dependency>
+
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+            </plugin>
+        </plugins>
+    </build>
 </project>
