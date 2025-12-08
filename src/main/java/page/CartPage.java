@@ -9,16 +9,16 @@ import utils.DriverManager;
 import java.util.List;
 
 public class CartPage {
-    private AndroidDriver driver = DriverManager.getDriver();
+    private static AndroidDriver driver = DriverManager.getDriver();
 
-    private By itemsEnCarrito = By.className("cart_item");
+    private static By itemsEnCarrito = By.className("cart_item");
 
-    public int cantidadDeProductos() {
+    public static int cantidadDeProductos() {
         List<WebElement> items = driver.findElements(itemsEnCarrito);
         return items.size();
     }
 
-    public String nombreDelProducto(int indice) {
-        return driver.findElements(By.className("inventory_item_name")).get(indice).getText();
+    public static String nombreDelProducto(int indice) {
+        return driver.findElements(By.xpath("//div[@id=\"shopping_cart_container\"]")).get(indice).getText();
     }
 }

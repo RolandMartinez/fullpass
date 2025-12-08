@@ -20,6 +20,6 @@ import org.junit.runner.RunWith;
 
     )
     public class CarritoRunner {
-        // No hace falta nada aquí, JUnit + Cucumber lo ejecuta todo
+
     }
 

@@ -68,7 +68,7 @@ public class DriverManager {
         }
     }
 
-    // Bonus: método útil para leer propiedades desde cualquier step
+
     public static String getProperty(String key) {
         return props.getProperty(key);
     }

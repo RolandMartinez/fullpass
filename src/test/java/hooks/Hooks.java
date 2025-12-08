@@ -11,7 +11,7 @@ public class Hooks {
         DriverManager.crearDriver();
     }
 
-    // Este @After se ejecuta PRIMERO (orden alto) → toma screenshot ANTES de cerrar driver
+
     @After(order = 1000)
     public void tomarScreenshotSiFalla(Scenario scenario) {
         if (scenario.isFailed()) {
@@ -25,7 +25,7 @@ public class Hooks {
         }
     }
 
-    // Este @After se ejecuta DESPUÉS → cierra el driver cuando ya nadie lo necesita
+
     @After(order = 0)
     public void cerrarDriverAlFinal() {
         DriverManager.cerrarDriver();
